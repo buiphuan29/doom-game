@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DOOM - ULTRA HD</title>
+    <title>DOOM - GAME</title>
     <style>
         * {
             margin: 0;
@@ -11,11 +11,12 @@
             box-sizing: border-box;
         }
 
-        body {
+        html, body {
+            width: 100%;
+            height: 100%;
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
             background: radial-gradient(circle, #1a0000, #000);
             font-family: 'Courier New', monospace;
             color: #0f0;
@@ -24,12 +25,11 @@
 
         #gameWrapper {
             position: relative;
-            width: 1400px;
-            height: 900px;
+            width: 100vw;
+            height: 100vh;
             background: #000;
             border: 5px solid #f00;
-            box-shadow: 0 0 50px #f00, inset 0 0 50px rgba(255, 0, 0, 0.5),
-                        0 0 100px rgba(255, 0, 0, 0.3);
+            box-shadow: 0 0 50px #f00, inset 0 0 50px rgba(255, 0, 0, 0.5);
             overflow: hidden;
         }
 
@@ -42,25 +42,11 @@
         canvas {
             display: block;
             width: 100%;
-            height: calc(100% - 140px);
+            height: calc(100% - 120px);
             background: #000;
         }
 
-        #viewport {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: calc(100% - 140px);
-        }
-
-        #particleCanvas {
-            position: absolute;
-            top: 0;
-            left: 0;
-        }
-
-        #effectsCanvas {
+        #particleCanvas, #effectsCanvas {
             position: absolute;
             top: 0;
             left: 0;
@@ -71,44 +57,37 @@
             bottom: 0;
             left: 0;
             right: 0;
-            height: 140px;
+            height: 120px;
             background: linear-gradient(to right, #1a1a00, #333300, #1a1a00);
             border-top: 5px solid #f00;
-            padding: 15px;
+            padding: 10px;
             display: grid;
             grid-template-columns: repeat(5, 1fr);
-            gap: 15px;
+            gap: 10px;
             color: #0f0;
-            font-size: 16px;
+            font-size: 14px;
             text-shadow: 0 0 10px #0f0;
-            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.8), 
-                        0 -2px 10px rgba(255, 0, 0, 0.3);
+            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.8);
         }
 
         .hud-item {
             border: 3px solid #0f0;
-            padding: 10px;
+            padding: 8px;
             text-align: center;
             background: linear-gradient(135deg, rgba(0, 40, 0, 0.8), rgba(0, 20, 0, 0.6));
             box-shadow: inset 0 0 10px rgba(0, 255, 0, 0.2), 0 0 10px rgba(0, 255, 0, 0.2);
-            transition: all 0.3s;
-        }
-
-        .hud-item:hover {
-            box-shadow: inset 0 0 15px rgba(0, 255, 0, 0.4), 0 0 15px rgba(0, 255, 0, 0.4);
         }
 
         .hud-label {
             color: #0f0;
-            font-size: 12px;
+            font-size: 11px;
             font-weight: bold;
-            margin-bottom: 5px;
+            margin-bottom: 3px;
             text-transform: uppercase;
-            letter-spacing: 1px;
         }
 
         .hud-value {
-            font-size: 22px;
+            font-size: 20px;
             font-weight: bold;
             color: #0f0;
             text-shadow: 0 0 5px #0f0;
@@ -130,8 +109,8 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 50px;
-            height: 50px;
+            width: 40px;
+            height: 40px;
             pointer-events: none;
             z-index: 100;
         }
@@ -143,21 +122,21 @@
         }
 
         .crosshair-horizontal {
-            width: 20px;
+            width: 16px;
             height: 2px;
             top: 50%;
             left: 50%;
             transform: translateY(-50%);
-            margin-left: -10px;
+            margin-left: -8px;
         }
 
         .crosshair-vertical {
             width: 2px;
-            height: 20px;
+            height: 16px;
             top: 50%;
             left: 50%;
             transform: translateX(-50%);
-            margin-top: -10px;
+            margin-top: -8px;
         }
 
         #gameOverlay {
@@ -165,20 +144,18 @@
             top: 15px;
             left: 15px;
             color: #0f0;
-            font-size: 14px;
-            text-shadow: 0 0 5px #0f0;
+            font-size: 12px;
             z-index: 50;
             background: rgba(0, 20, 0, 0.8);
-            padding: 15px;
+            padding: 12px;
             border: 2px solid #0f0;
             box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
         }
 
         .stat-line {
-            margin: 8px 0;
-            border-bottom: 1px solid #0f0;
-            padding-bottom: 5px;
-            letter-spacing: 1px;
+            margin: 6px 0;
+            padding-bottom: 4px;
+            letter-spacing: 0.5px;
         }
 
         .stat-value {
@@ -213,7 +190,7 @@
             right: 0;
             bottom: 0;
             background: radial-gradient(circle, #330000, #000);
-            display: flex;
+            display: flex !important;
             justify-content: center;
             align-items: center;
             flex-direction: column;
@@ -222,11 +199,11 @@
         }
 
         #startScreen.hidden {
-            display: none;
+            display: none !important;
         }
 
         #startScreen h1 {
-            font-size: 80px;
+            font-size: 72px;
             color: #f00;
             text-shadow: 0 0 30px #f00, 0 0 60px #ff0000;
             margin-bottom: 20px;
@@ -235,16 +212,15 @@
         }
 
         #startScreen .subtitle {
-            font-size: 20px;
+            font-size: 18px;
             color: #0f0;
             text-shadow: 0 0 10px #0f0;
             margin-bottom: 40px;
         }
 
         #startScreen button {
-            margin: 10px;
-            padding: 20px 50px;
-            font-size: 28px;
+            padding: 18px 45px;
+            font-size: 24px;
             background: linear-gradient(135deg, #f00, #ff4444);
             color: #000;
             border: 4px solid #0f0;
@@ -265,17 +241,17 @@
 
         #startScreen .controls {
             color: #0f0;
-            font-size: 14px;
+            font-size: 13px;
             margin-top: 40px;
             text-shadow: 0 0 5px #0f0;
             background: rgba(0, 40, 0, 0.7);
-            padding: 20px 30px;
+            padding: 18px 25px;
             border: 2px solid #0f0;
         }
 
         #startScreen .controls div {
-            margin: 8px 0;
-            letter-spacing: 1px;
+            margin: 7px 0;
+            letter-spacing: 0.5px;
         }
 
         #gameOverScreen {
@@ -291,7 +267,6 @@
             flex-direction: column;
             z-index: 1000;
             text-align: center;
-            backdrop-filter: blur(5px);
         }
 
         #gameOverScreen.show {
@@ -299,7 +274,7 @@
         }
 
         #gameOverText {
-            font-size: 60px;
+            font-size: 54px;
             font-weight: bold;
             text-shadow: 0 0 30px currentColor;
             margin-bottom: 30px;
@@ -307,17 +282,17 @@
         }
 
         #gameOverStats {
-            font-size: 24px;
+            font-size: 22px;
             color: #0f0;
             text-shadow: 0 0 10px #0f0;
             margin: 20px 0;
             background: rgba(0, 40, 0, 0.8);
-            padding: 20px 40px;
+            padding: 18px 35px;
             border: 3px solid #0f0;
         }
 
         #gameOverStats div {
-            margin: 10px 0;
+            margin: 8px 0;
             font-weight: bold;
         }
 
@@ -347,7 +322,7 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            font-size: 48px;
+            font-size: 44px;
             color: #f00;
             text-shadow: 0 0 20px #f00;
             pointer-events: none;
@@ -357,25 +332,6 @@
 
         #waveIndicator.show {
             opacity: 1;
-        }
-
-        #ammoGauge {
-            position: absolute;
-            bottom: 160px;
-            right: 20px;
-            width: 60px;
-            height: 200px;
-            border: 3px solid #0f0;
-            background: linear-gradient(180deg, #1a0000, #0a0a0a);
-            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.8);
-        }
-
-        #ammoGaugeFill {
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(180deg, #ff0000, #ffff00);
-            transition: height 0.2s;
-            box-shadow: inset 0 0 5px rgba(255, 255, 0, 0.5);
         }
     </style>
 </head>
@@ -399,10 +355,6 @@
                 <div class="stat-line">🌊 WAVE: <span class="stat-value" id="waveStat">1</span></div>
                 <div class="stat-line">📍 POS: <span class="stat-value" id="posStat">-</span></div>
                 <div class="stat-line">⚡ FPS: <span class="stat-value" id="fpsStat">60</span></div>
-            </div>
-
-            <div id="ammoGauge">
-                <div id="ammoGaugeFill"></div>
             </div>
 
             <div id="hud">
@@ -431,29 +383,25 @@
             <div id="startScreen">
                 <h1>D O O M</h1>
                 <div class="subtitle">⚡ ULTRA HD EDITION ⚡</div>
-                <button onclick="startGame()">PLAY</button>
+                <button onclick="startGame()">▶ PLAY ◀</button>
                 <div class="controls">
                     <div>🎮 W/A/S/D - DI CHUYỂN  |  SPACE/CLICK - BẮN</div>
-                    <div>📍 MOUSE - NHÌN QUANH  |  R - RELOAD  |  Q - QUAY NHANH</div>
-                    <div>⚔️ TIÊU DIỆT TẤT CẢ KẺ THÙ ĐỂ ADVANCE</div>
+                    <div>R - RELOAD  |  ⚔️ TIÊU DIỆT TẤT CẢ KẺ THÙ</div>
                 </div>
             </div>
 
             <div id="gameOverScreen">
-                <div id="gameOverText">YOU DIED</div>
+                <div id="gameOverText">YOU DIED!</div>
                 <div id="gameOverStats"></div>
-                <button onclick="restartGame()">RESTART</button>
+                <button onclick="restartGame()">🔄 RESTART 🔄</button>
             </div>
         </div>
     </div>
 
     <script>
         // ==================== CONFIGURATION ====================
-        const CANVAS_WIDTH = 1400;
-        const CANVAS_HEIGHT = 760;
-        const MAP_SIZE = 40;
-        const FOV = Math.PI / 2.5;
-        const MAX_DEPTH = 40;
+        let CANVAS_WIDTH = window.innerWidth;
+        let CANVAS_HEIGHT = window.innerHeight - 120;
 
         // ==================== GAME STATE ====================
         const game = {
@@ -469,7 +417,6 @@
                 armor: 0,
                 speed: 0.2,
                 rotSpeed: 0.1,
-                weaponBounce: 0,
                 gunRecoil: 0,
                 muzzleFlash: 0
             },
@@ -478,19 +425,19 @@
             particles: [],
             effects: [],
             bullets: [],
-            bloodDecals: [],
             stats: {
                 kills: 0,
                 fps: 60,
-                wave: 1,
-                totalDamageTaken: 0
+                wave: 1
             },
             keys: {},
-            mouseX: 0,
-            mouseY: 0,
             damageFlash: 0,
             waveStarted: false
         };
+
+        const MAP_SIZE = 40;
+        const FOV = Math.PI / 2.5;
+        const MAX_DEPTH = 40;
 
         // ==================== MAP GENERATION ====================
         function generateMap() {
@@ -518,7 +465,7 @@
 
         // ==================== CANVAS SETUP ====================
         const canvas = document.getElementById('gameCanvas');
-        const ctx = canvas.getContext('2d', { antialias: false });
+        const ctx = canvas.getContext('2d');
         canvas.width = CANVAS_WIDTH;
         canvas.height = CANVAS_HEIGHT;
 
@@ -532,36 +479,6 @@
         effectsCanvas.width = CANVAS_WIDTH;
         effectsCanvas.height = CANVAS_HEIGHT;
 
-        // ==================== TEXTURE GENERATION ====================
-        function generateWallTexture(type) {
-            const canvas = document.createElement('canvas');
-            canvas.width = 64;
-            canvas.height = 64;
-            const ctx = canvas.getContext('2d');
-
-            if (type === '#') {
-                ctx.fillStyle = '#4a3a2a';
-                ctx.fillRect(0, 0, 64, 64);
-                for (let i = 0; i < 100; i++) {
-                    ctx.fillStyle = `rgba(0,0,0,${Math.random() * 0.5})`;
-                    ctx.fillRect(Math.random() * 64, Math.random() * 64, Math.random() * 10, Math.random() * 10);
-                }
-            } else if (type === '2') {
-                ctx.fillStyle = '#8b2a2a';
-                ctx.fillRect(0, 0, 64, 64);
-                for (let i = 0; i < 20; i++) {
-                    ctx.fillStyle = `rgb(${150 + Math.random() * 50}, ${50 + Math.random() * 30}, ${50 + Math.random() * 30})`;
-                    ctx.fillRect(Math.random() * 64, Math.random() * 64, Math.random() * 15, Math.random() * 15);
-                }
-            }
-            return ctx.getImageData(0, 0, 64, 64);
-        }
-
-        const wallTextures = {
-            '#': generateWallTexture('#'),
-            '2': generateWallTexture('2')
-        };
-
         // ==================== PARTICLE SYSTEM ====================
         class Particle {
             constructor(x, y, vx, vy, life, color, size = 2) {
@@ -574,32 +491,22 @@
                 this.color = color;
                 this.size = size;
                 this.gravity = 0.15;
-                this.trail = [];
             }
 
             update() {
-                this.trail.push({x: this.x, y: this.y, life: this.life});
-                if (this.trail.length > 5) this.trail.shift();
-
                 this.x += this.vx;
                 this.y += this.vy;
                 this.vy += this.gravity;
                 this.life--;
-
-                if (this.life < this.maxLife * 0.5) {
-                    this.vy *= 0.95;
-                }
+                if (this.life < this.maxLife * 0.5) this.vy *= 0.95;
             }
 
-            draw(ctx, cameraX, cameraY, scale) {
-                const screenX = (this.x - cameraX) * scale;
-                const screenY = (this.y - cameraY) * scale;
+            draw(ctx) {
                 const alpha = this.life / this.maxLife;
-
                 ctx.globalAlpha = alpha;
                 ctx.fillStyle = this.color;
                 ctx.beginPath();
-                ctx.arc(screenX, screenY, this.size, 0, Math.PI * 2);
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.globalAlpha = 1;
             }
@@ -607,18 +514,16 @@
 
         // ==================== ENEMY CLASS ====================
         class Enemy {
-            constructor(x, y, type = 'demon') {
+            constructor(x, y, type = 'imp') {
                 this.x = x;
                 this.y = y;
                 this.type = type;
                 this.health = type === 'demon' ? 50 : 30;
                 this.maxHealth = this.health;
-                this.speed = type === 'demon' ? 0.08 : 0.06;
+                this.speed = 0.06;
                 this.shootTimer = 0;
                 this.distance = 0;
                 this.angle = 0;
-                this.blinkTimer = 0;
-                this.animationFrame = 0;
             }
 
             update() {
@@ -644,20 +549,16 @@
                 this.shootTimer--;
                 if (this.distance < 20 && this.shootTimer <= 0) {
                     this.shoot();
-                    this.shootTimer = 40 + Math.random() * 40;
+                    this.shootTimer = 50;
                 }
-
-                this.blinkTimer--;
-                this.animationFrame += 0.1;
             }
 
             shoot() {
-                const spread = 0.2;
                 for (let i = 0; i < 3; i++) {
                     game.bullets.push({
                         x: this.x,
                         y: this.y,
-                        angle: this.angle + (Math.random() - 0.5) * spread,
+                        angle: this.angle + (Math.random() - 0.5) * 0.2,
                         speed: 0.2,
                         damage: 5,
                         isEnemy: true
@@ -670,70 +571,20 @@
 
                 const height = (CANVAS_HEIGHT / depth) * 0.8;
                 const top = (CANVAS_HEIGHT - height) / 2;
-                const brightness = Math.max(0.3, 1 - depth / MAX_DEPTH * 0.5);
+                const brightness = Math.max(0.3, 1 - depth / MAX_DEPTH);
 
-                // Shadow
-                ctx.fillStyle = `rgba(0, 0, 0, ${0.5 * brightness})`;
-                ctx.fillRect(screenX - height / 2, CANVAS_HEIGHT - 20, height, 20);
-
-                // Body with gradient
+                // Body
                 const gradient = ctx.createLinearGradient(screenX - height / 2, top, screenX + height / 2, top + height);
-                gradient.addColorStop(0, `rgb(${Math.floor(220 * brightness)}, ${Math.floor(100 * brightness)}, ${Math.floor(100 * brightness)})`);
-                gradient.addColorStop(0.5, `rgb(${Math.floor(180 * brightness)}, ${Math.floor(80 * brightness)}, ${Math.floor(80 * brightness)})`);
-                gradient.addColorStop(1, `rgb(${Math.floor(150 * brightness)}, ${Math.floor(50 * brightness)}, ${Math.floor(50 * brightness)})`);
-
+                gradient.addColorStop(0, `rgb(${Math.floor(220 * brightness)}, ${Math.floor(80 * brightness)}, 80)`);
+                gradient.addColorStop(1, `rgb(${Math.floor(150 * brightness)}, ${Math.floor(30 * brightness)}, 30)`);
                 ctx.fillStyle = gradient;
                 ctx.fillRect(screenX - height / 2, top, height, height);
 
-                // Eyes with animation
-                ctx.fillStyle = `rgb(${Math.floor(255 * brightness)}, ${Math.floor(255 * brightness)}, 0)`;
+                // Eyes
+                ctx.fillStyle = '#ffff00';
                 const eyeSize = height / 8;
-                const eyeY = top + height * 0.35 + Math.sin(this.animationFrame) * 5;
-                ctx.fillRect(screenX - height / 4 - eyeSize / 2, eyeY, eyeSize, eyeSize);
-                ctx.fillRect(screenX + height / 4 - eyeSize / 2, eyeY, eyeSize, eyeSize);
-
-                // Health bar with glow
-                if (this.health < this.maxHealth) {
-                    const barWidth = height * 0.8;
-                    const barHeight = 6;
-                    ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
-                    ctx.fillRect(screenX - barWidth / 2, top - 15, barWidth, barHeight);
-                    
-                    const healthPercent = this.health / this.maxHealth;
-                    const healthColor = healthPercent > 0.5 ? '#00ff00' : healthPercent > 0.25 ? '#ffff00' : '#ff0000';
-                    ctx.fillStyle = healthColor;
-                    ctx.fillRect(screenX - barWidth / 2, top - 15, barWidth * healthPercent, barHeight);
-                    
-                    ctx.strokeStyle = healthColor;
-                    ctx.lineWidth = 1;
-                    ctx.strokeRect(screenX - barWidth / 2, top - 15, barWidth, barHeight);
-                }
-            }
-        }
-
-        // ==================== EFFECT CLASS ====================
-        class Effect {
-            constructor(x, y, type = 'blood') {
-                this.x = x;
-                this.y = y;
-                this.type = type;
-                this.life = 30;
-                this.maxLife = 30;
-            }
-
-            update() {
-                this.life--;
-            }
-
-            draw(ctx) {
-                if (this.type === 'blood') {
-                    ctx.globalAlpha = this.life / this.maxLife;
-                    ctx.fillStyle = '#8b0000';
-                    ctx.beginPath();
-                    ctx.arc(this.x, this.y, 15, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.globalAlpha = 1;
-                }
+                ctx.fillRect(screenX - height / 4 - eyeSize / 2, top + height / 3, eyeSize, eyeSize);
+                ctx.fillRect(screenX + height / 4 - eyeSize / 2, top + height / 3, eyeSize, eyeSize);
             }
         }
 
@@ -768,9 +619,6 @@
 
         // ==================== RENDER 3D ====================
         function render3D() {
-            ctx.fillStyle = '#0a0a1a';
-            ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
-
             // Sky
             const skyGradient = ctx.createLinearGradient(0, 0, 0, CANVAS_HEIGHT / 2);
             skyGradient.addColorStop(0, '#1a0a0a');
@@ -800,27 +648,15 @@
                 const wallTop = (CANVAS_HEIGHT - wallHeight) / 2;
 
                 let brightness = Math.max(0.2, 1 - correctedDepth / MAX_DEPTH);
-                brightness *= (1 - Math.abs(Math.cos(angle - game.player.angle)) * 0.2);
 
                 let color;
                 if (ray.wall === '#') {
                     const pattern = (Math.floor(ray.x * 2) + Math.floor(ray.y * 2)) % 2;
-                    if (pattern) {
-                        color = `rgb(${Math.floor(180 * brightness)}, ${Math.floor(140 * brightness)}, 80)`;
-                    } else {
-                        color = `rgb(${Math.floor(150 * brightness)}, ${Math.floor(110 * brightness)}, 50)`;
-                    }
+                    color = pattern ? 
+                        `rgb(${Math.floor(180 * brightness)}, ${Math.floor(140 * brightness)}, 80)` :
+                        `rgb(${Math.floor(150 * brightness)}, ${Math.floor(110 * brightness)}, 50)`;
                 } else if (ray.wall === '2') {
                     color = `rgb(${Math.floor(200 * brightness)}, ${Math.floor(80 * brightness)}, 80)`;
-                }
-
-                // Add vertical edge lines
-                if (i > 0) {
-                    const prevRay = castRay(startAngle + (i - 1) * rayStepAngle);
-                    if ((prevRay.wall !== ray.wall)) {
-                        ctx.fillStyle = `rgba(0, 0, 0, ${0.3 * brightness})`;
-                        ctx.fillRect(i - 1, wallTop, 2, wallHeight);
-                    }
                 }
 
                 ctx.fillStyle = color;
@@ -867,41 +703,28 @@
 
         // ==================== DRAW GUN ====================
         function drawGun() {
-            const baseY = CANVAS_HEIGHT - 200;
-            const baseX = CANVAS_WIDTH - 180;
-
-            // Gun recoil animation
-            const recoilOffset = game.player.gunRecoil * 10;
+            const baseY = CANVAS_HEIGHT - 150;
+            const baseX = CANVAS_WIDTH - 150;
+            const recoilOffset = game.player.gunRecoil * 8;
             game.player.gunRecoil = Math.max(0, game.player.gunRecoil - 0.1);
 
-            // Barrel
             ctx.fillStyle = '#333';
-            ctx.fillRect(baseX + 30, baseY + 40 - recoilOffset, 120, 30);
+            ctx.fillRect(baseX + 20, baseY + 30 - recoilOffset, 100, 25);
 
-            // Body
             ctx.fillStyle = '#555';
-            ctx.fillRect(baseX, baseY + 70, 100, 80);
+            ctx.fillRect(baseX, baseY + 55, 80, 60);
 
-            // Trigger guard
-            ctx.fillStyle = '#444';
-            ctx.beginPath();
-            ctx.arc(baseX + 50, baseY + 100, 25, 0, Math.PI * 2);
-            ctx.fill();
-
-            // Stock
             ctx.fillStyle = '#666';
-            ctx.fillRect(baseX - 30, baseY + 90, 30, 40);
+            ctx.fillRect(baseX - 20, baseY + 70, 25, 35);
 
-            // Muzzle
             ctx.fillStyle = '#222';
-            ctx.fillRect(baseX + 150, baseY + 50 - recoilOffset, 20, 20);
+            ctx.fillRect(baseX + 120, baseY + 40 - recoilOffset, 15, 15);
 
-            // Glow from muzzle
             if (game.player.muzzleFlash > 0) {
                 ctx.globalAlpha = game.player.muzzleFlash / 10;
                 ctx.fillStyle = '#ffff00';
                 ctx.beginPath();
-                ctx.arc(baseX + 160, baseY + 60 - recoilOffset, 20, 0, Math.PI * 2);
+                ctx.arc(baseX + 130, baseY + 50 - recoilOffset, 15, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.globalAlpha = 1;
             }
@@ -911,26 +734,19 @@
         function update() {
             if (!game.running) return;
 
-            // Player movement
             const moveSpeed = game.player.speed;
             if (game.keys['w'] || game.keys['arrowup']) {
                 game.player.x += Math.cos(game.player.angle) * moveSpeed;
                 game.player.y += Math.sin(game.player.angle) * moveSpeed;
-                game.player.weaponBounce = Math.sin(Date.now() / 100) * 0.05;
             }
             if (game.keys['s'] || game.keys['arrowdown']) {
                 game.player.x -= Math.cos(game.player.angle) * moveSpeed;
                 game.player.y -= Math.sin(game.player.angle) * moveSpeed;
-                game.player.weaponBounce = Math.sin(Date.now() / 100) * 0.05;
             }
-            if (game.keys['a'] || game.keys['arrowleft']) {
-                game.player.angle -= game.player.rotSpeed;
-            }
-            if (game.keys['d'] || game.keys['arrowright']) {
-                game.player.angle += game.player.rotSpeed;
-            }
+            if (game.keys['a'] || game.keys['arrowleft']) game.player.angle -= game.player.rotSpeed;
+            if (game.keys['d'] || game.keys['arrowright']) game.player.angle += game.player.rotSpeed;
 
-            // Collision detection
+            // Collision
             const mapX = Math.floor(game.player.x);
             const mapY = Math.floor(game.player.y);
             if (mapX >= 0 && mapX < MAP_SIZE && mapY >= 0 && mapY < MAP_SIZE) {
@@ -951,12 +767,10 @@
                         if (dist < 0.4) {
                             enemy.health -= bullet.damage;
                             createExplosion(bullet.x, bullet.y, 15, '#ff6600');
-                            game.particles.push(new Particle(bullet.x, bullet.y, (Math.random() - 0.5) * 0.5, -Math.random() * 0.5, 20, '#ff0000', 3));
                             game.bullets.splice(i, 1);
 
                             if (enemy.health <= 0) {
                                 createExplosion(enemy.x, enemy.y, 40, '#ff4400');
-                                game.effects.push(new Effect(enemy.x * 100, enemy.y * 100, 'blood'));
                                 game.enemies.splice(idx, 1);
                                 game.stats.kills++;
                             }
@@ -988,50 +802,45 @@
                         game.damageFlash = 30;
                         game.bullets.splice(i, 1);
                         createExplosion(bullet.x, bullet.y, 10, '#ff0000');
-                        document.getElementById('damageIndicator').classList.add('show');
-                        setTimeout(() => document.getElementById('damageIndicator').classList.remove('show'), 300);
 
-                        if (game.player.health <= 0) {
-                            gameOver();
-                        }
+                        if (game.player.health <= 0) gameOver();
                     }
                 }
             }
 
-            // Update particles
             game.particles = game.particles.filter(p => p.life > 0);
             game.particles.forEach(p => p.update());
 
-            // Update effects
-            game.effects = game.effects.filter(e => e.life > 0);
-            game.effects.forEach(e => e.update());
-
-            // Check wave completion
             if (game.enemies.length === 0 && game.stats.kills > 0 && !game.waveStarted) {
                 startNewWave();
             }
 
-            // Update HUD
             const healthElement = document.getElementById('health');
             if (game.player.health < 30) {
                 healthElement.parentElement.classList.add('critical');
             } else {
                 healthElement.parentElement.classList.remove('critical');
             }
+            
             healthElement.textContent = Math.max(0, game.player.health);
             document.getElementById('ammo').textContent = game.player.ammo;
-            document.getElementById('ammoGaugeFill').style.height = (game.player.ammo / game.player.maxAmmo * 100) + '%';
-            document.getElementById('armor').textContent = game.player.armor;
             document.getElementById('enemies').textContent = game.enemies.length;
             document.getElementById('killsStat').textContent = game.stats.kills;
             document.getElementById('waveStat').textContent = game.stats.wave;
             document.getElementById('posStat').textContent = `${game.player.x.toFixed(1)},${game.player.y.toFixed(1)}`;
         }
 
-        // ==================== SPAWN ENEMIES ====================
+        function createExplosion(x, y, count, color = '#ff6600') {
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 0.3 + 0.1;
+                game.particles.push(new Particle(x, y, Math.cos(angle) * speed, Math.sin(angle) * speed * 0.7, 25, color, 3));
+            }
+        }
+
         function spawnEnemies() {
             game.enemies = [];
-            const count = 2 + game.stats.wave * 3;
+            const count = 2 + game.stats.wave * 2;
             for (let i = 0; i < count; i++) {
                 let x, y;
                 do {
@@ -1039,34 +848,15 @@
                     y = Math.random() * (MAP_SIZE - 10) + 5;
                 } while (game.map[Math.floor(y)][Math.floor(x)] !== '.' && 
                          Math.hypot(x - game.player.x, y - game.player.y) < 8);
-                
-                const type = game.stats.wave > 3 && Math.random() < 0.5 ? 'demon' : 'imp';
-                game.enemies.push(new Enemy(x, y, type));
+                game.enemies.push(new Enemy(x, y));
             }
         }
 
-        // ==================== EXPLOSIONS ====================
-        function createExplosion(x, y, count, color = '#ff6600') {
-            for (let i = 0; i < count; i++) {
-                const angle = (Math.random() * Math.PI * 2);
-                const speed = Math.random() * 0.3 + 0.1;
-                game.particles.push(new Particle(
-                    x, y,
-                    Math.cos(angle) * speed,
-                    Math.sin(angle) * speed * 0.7,
-                    25,
-                    color,
-                    Math.random() * 3 + 2
-                ));
-            }
-        }
-
-        // ==================== START NEW WAVE ====================
         function startNewWave() {
             game.waveStarted = true;
             game.stats.wave++;
             const indicator = document.getElementById('waveIndicator');
-            indicator.textContent = `WAVE ${game.stats.wave} INCOMING!`;
+            indicator.textContent = `WAVE ${game.stats.wave}!`;
             indicator.classList.add('show');
             setTimeout(() => indicator.classList.remove('show'), 2000);
             setTimeout(() => {
@@ -1075,7 +865,6 @@
             }, 2000);
         }
 
-        // ==================== SHOOT ====================
         function shoot() {
             if (game.player.ammo <= 0 || !game.running) return;
 
@@ -1098,22 +887,17 @@
             createExplosion(game.player.x, game.player.y, 10, '#ffff00');
         }
 
-        // ==================== GAME OVER ====================
         function gameOver() {
             game.running = false;
-            const screen = document.getElementById('gameOverScreen');
-            const text = document.getElementById('gameOverText');
-            text.textContent = 'YOU DIED!';
-            text.style.color = '#f00';
+            document.getElementById('gameOverText').textContent = 'YOU DIED!';
             document.getElementById('gameOverStats').innerHTML = `
                 <div>💀 KILLS: ${game.stats.kills}</div>
                 <div>🌊 WAVES: ${game.stats.wave}</div>
-                <div>❌ SCORE: ${game.stats.kills * game.stats.wave * 100}</div>
+                <div>⭐ SCORE: ${game.stats.kills * game.stats.wave * 100}</div>
             `;
-            screen.classList.add('show');
+            document.getElementById('gameOverScreen').classList.add('show');
         }
 
-        // ==================== START GAME ====================
         function startGame() {
             game.running = true;
             game.player.health = 100;
@@ -1123,13 +907,11 @@
             game.enemies = [];
             game.bullets = [];
             game.particles = [];
-            game.effects = [];
             document.getElementById('startScreen').classList.add('hidden');
             document.getElementById('gameOverScreen').classList.remove('show');
             spawnEnemies();
         }
 
-        // ==================== RESTART GAME ====================
         function restartGame() {
             document.getElementById('gameOverScreen').classList.remove('show');
             document.getElementById('startScreen').classList.remove('hidden');
@@ -1146,9 +928,7 @@
                 e.preventDefault();
                 shoot();
             }
-            if (key === 'r') {
-                game.player.ammo = game.player.maxAmmo;
-            }
+            if (key === 'r') game.player.ammo = game.player.maxAmmo;
         });
 
         document.addEventListener('keyup', (e) => {
@@ -1156,54 +936,49 @@
         });
 
         document.addEventListener('mousemove', (e) => {
-            game.mouseX = e.clientX;
-            game.mouseY = e.clientY;
+            // Optional: mouse look feature
         });
 
         canvas.addEventListener('click', shoot);
 
-        // ==================== PARTICLE RENDERING ====================
+        // ==================== RENDER FUNCTIONS ====================
         function renderParticles() {
             particleCtx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
-            game.particles.forEach(p => {
-                p.draw(particleCtx, 0, 0, 1);
-            });
-        }
-
-        // ==================== EFFECTS RENDERING ====================
-        function renderEffects() {
-            effectsCtx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
-            game.effects.forEach(e => {
-                e.draw(effectsCtx);
-            });
+            game.particles.forEach(p => p.draw(particleCtx));
         }
 
         // ==================== GAME LOOP ====================
-        let lastTime = Date.now();
         let frameCount = 0;
         let fpsTime = Date.now();
 
         function gameLoop() {
-            const now = Date.now();
-            const deltaTime = (now - lastTime) / 1000;
-            lastTime = now;
-
             frameCount++;
-            if (now - fpsTime >= 1000) {
+            if (Date.now() - fpsTime >= 1000) {
                 game.stats.fps = frameCount;
                 frameCount = 0;
-                fpsTime = now;
+                fpsTime = Date.now();
             }
 
             update();
             render3D();
             renderParticles();
-            renderEffects();
 
             document.getElementById('fpsStat').textContent = game.stats.fps;
 
             requestAnimationFrame(gameLoop);
         }
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            CANVAS_WIDTH = window.innerWidth;
+            CANVAS_HEIGHT = window.innerHeight - 120;
+            canvas.width = CANVAS_WIDTH;
+            canvas.height = CANVAS_HEIGHT;
+            particleCanvas.width = CANVAS_WIDTH;
+            particleCanvas.height = CANVAS_HEIGHT;
+            effectsCanvas.width = CANVAS_WIDTH;
+            effectsCanvas.height = CANVAS_HEIGHT;
+        });
 
         gameLoop();
     </script>
